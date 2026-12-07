@@ -38,9 +38,9 @@ npm i @angular/animations@22.3.2
 
 ## 2. Diseño responsivo
 
-| 375 px                      | 768 px                      | 1280 px                       |
-| --------------------------- | --------------------------- | ----------------------------- |
-| ![375 px](capturas/375.png) | ![768 px](capturas/768.png) | ![1280 px](capturas/1280.png) |
+| 375 px                            | 768 px                           | 1280 px                            |
+| --------------------------------- | -------------------------------- | ---------------------------------- |
+| ![375 px](/docs/capturas/375.png) | ![768 px](docs/capturas/768.png) | ![1280 px](docs/capturas/1280.png) |
 
 - 375 px: navbar colapsada (hamburguesa), tarjetas en 1 columna.
 - 768 px: tarjetas en 3 columnas.
