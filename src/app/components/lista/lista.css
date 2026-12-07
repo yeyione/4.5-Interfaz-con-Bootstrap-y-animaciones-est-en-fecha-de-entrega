@@ -1,0 +1,21 @@
+
+
+.error {
+  color: #b00020;
+  font-weight: bold;
+}
+
+
+.paginacion button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  background: #1976d2;
+  color: white;
+  cursor: pointer;
+}
+
+.paginacion button:disabled {
+  background: #bbb;
+  cursor: not-allowed;
+}

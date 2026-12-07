@@ -1,0 +1,22 @@
+<button class="volver" (click)="volver()">Volver</button>
+
+@if (cargando()) {
+  <p class="estado">Cargando...</p>
+} @else if (error()) {
+  <p class="estado error">{{ error() }}</p>
+} @else if (personaje(); as p) {
+  <article class="detalle">
+    <img [src]="p.image" [alt]="p.name" />
+    <div class="datos">
+      <h2>{{ p.name }}</h2>
+      <p><strong>ID:</strong> {{ p.id }}</p>
+      <p><strong>Estado:</strong> {{ p.status }}</p>
+      <p><strong>Especie:</strong> {{ p.species }}</p>
+      <p><strong>Tipo:</strong> {{ p.type || 'Sin tipo' }}</p>
+      <p><strong>Género:</strong> {{ p.gender }}</p>
+      <p><strong>Origen:</strong> {{ p.origin.name }}</p>
+      <p><strong>Ubicación:</strong> {{ p.location.name }}</p>
+      <p><strong>Episodios:</strong> {{ p.episode.length }}</p>
+    </div>
+  </article>
+}

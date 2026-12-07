@@ -1,0 +1,19 @@
+<article class="card h-100 shadow-sm">
+  <img class="card-img-top" [src]="personaje().image" [alt]="personaje().name" />
+  <div class="card-body">
+    <h5 class="card-title">{{ personaje().name }}</h5>
+    <p class="card-text mb-1"><strong>Especie:</strong> {{ personaje().species }}</p>
+    <p class="card-text">
+      <strong>Estado:</strong>
+      <span class="badge ms-1" [class]="'badge ms-1 ' + claseEstado()">{{ personaje().status }}</span>
+    </p>
+    <div class="d-flex gap-2">
+      <a class="btn btn-primary btn-sm"
+         [routerLink]="['/catalogo', personaje().id]"
+         ngbTooltip="Ver el detalle de este personaje">Ver detalle</a>
+      <button type="button" class="btn btn-outline-danger btn-sm"
+              ngbTooltip="Quitar de la lista"
+              (click)="quitar.emit()">Quitar</button>
+    </div>
+  </div>
+</article>

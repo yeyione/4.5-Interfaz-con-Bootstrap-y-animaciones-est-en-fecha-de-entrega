@@ -1,0 +1,23 @@
+<section class="row justify-content-center">
+  <div class="col-12 col-md-8 col-lg-6">
+    <h2 class="h4 mb-3">Panel de administración</h2>
+
+    <form (ngSubmit)="guardar()">
+      <div class="mb-3">
+        <label class="form-label" for="nombre">Nombre</label>
+        <input id="nombre" class="form-control" name="nombre" [(ngModel)]="nombre" (input)="alEscribir()" />
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label" for="notas">Notas</label>
+        <textarea id="notas" class="form-control" name="notas" rows="4" [(ngModel)]="notas" (input)="alEscribir()"></textarea>
+      </div>
+
+      <button type="submit" class="btn btn-primary">Guardar</button>
+    </form>
+
+    @if (mensaje()) {
+      <div class="alert alert-success mt-3">{{ mensaje() }}</div>
+    }
+  </div>
+</section>

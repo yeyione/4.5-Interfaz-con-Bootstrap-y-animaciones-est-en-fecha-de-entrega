@@ -1,0 +1,28 @@
+<section class="formulario">
+  <h2>Enviar un post (POST a JSONPlaceholder)</h2>
+
+  <form (ngSubmit)="enviar()" #f="ngForm">
+    <label>
+      Título
+      <input name="titulo" [(ngModel)]="titulo" required />
+    </label>
+
+    <label>
+      Contenido
+      <textarea name="cuerpo" [(ngModel)]="cuerpo" rows="4" required></textarea>
+    </label>
+
+    <button type="submit" [disabled]="f.invalid || enviando()">
+      {{ enviando() ? 'Enviando...' : 'Enviar' }}
+    </button>
+  </form>
+
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
+
+  @if (resultado()) {
+    <h3>Objeto devuelto por la API:</h3>
+    <pre>{{ resultado() | json }}</pre>
+  }
+</section>

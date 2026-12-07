@@ -1,0 +1,90 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container">
+        <button class="btn btn-outline-light me-2" type="button"
+            aria-label="Abrir menú lateral"
+            (click)="alternarMenuLateral()">☰</button>
+    <a class="navbar-brand" routerLink="/inicio">{{ title() }}</a>
+
+    <button class="navbar-toggler" type="button" aria-label="Abrir menú"
+            (click)="menuCerrado = !menuCerrado">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" [ngbCollapse]="menuCerrado">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/inicio" routerLinkActive="active"
+             (click)="menuCerrado = true">Inicio</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/catalogo" routerLinkActive="active"
+             (click)="menuCerrado = true">Catálogo</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/formulario" routerLinkActive="active"
+             (click)="menuCerrado = true">Formulario</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/admin" routerLinkActive="active"
+             (click)="menuCerrado = true">Admin</a>
+        </li>
+      </ul>
+
+      @if (auth.isLoggedIn()) {
+        <div ngbDropdown placement="bottom-end">
+          <button type="button" class="btn btn-outline-light" ngbDropdownToggle>
+            Usuario
+          </button>
+          <div ngbDropdownMenu>
+            <button ngbDropdownItem (click)="confirmarCierre(modalCerrar)">
+              Cerrar sesión
+            </button>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</nav>
+
+<main class="container py-4">
+  <router-outlet />
+</main>
+
+@if (menuLateralAbierto) {
+  <div class="menu-fondo" (click)="cerrarMenuLateral()"></div>
+}
+
+<aside class="menu-lateral bg-dark text-white p-3"
+       [@menuLateral]="menuLateralAbierto ? 'abierto' : 'cerrado'">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h5 class="mb-0">Menú</h5>
+    <button type="button" class="btn-close btn-close-white"
+            aria-label="Cerrar menú lateral"
+            (click)="cerrarMenuLateral()"></button>
+  </div>
+  <div class="list-group">
+    <a class="list-group-item list-group-item-action" routerLink="/inicio"
+       (click)="cerrarMenuLateral()">Inicio</a>
+    <a class="list-group-item list-group-item-action" routerLink="/catalogo"
+       (click)="cerrarMenuLateral()">Catálogo</a>
+    <a class="list-group-item list-group-item-action" routerLink="/formulario"
+       (click)="cerrarMenuLateral()">Formulario</a>
+    <a class="list-group-item list-group-item-action" routerLink="/admin"
+       (click)="cerrarMenuLateral()">Admin</a>
+  </div>
+</aside>
+
+<ng-template #modalCerrar let-modal>
+  <div class="modal-header">
+    <h5 class="modal-title">Cerrar sesión</h5>
+    <button type="button" class="btn-close" aria-label="Cerrar"
+            (click)="modal.dismiss()"></button>
+  </div>
+  <div class="modal-body">
+    ¿Seguro que quieres cerrar sesión?
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-secondary" (click)="modal.dismiss()">Cancelar</button>
+    <button type="button" class="btn btn-danger" (click)="modal.close()">Cerrar sesión</button>
+  </div>
+</ng-template>

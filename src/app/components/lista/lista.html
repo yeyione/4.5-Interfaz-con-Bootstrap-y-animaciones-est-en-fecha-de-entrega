@@ -1,0 +1,44 @@
+<section class="lista">
+  <input
+    #entrada
+    class="form-control mb-3"
+    type="text"
+    placeholder="Buscar por nombre..."
+    [value]="busqueda()"
+    (input)="buscar(entrada.value)"
+  />
+
+  @if (cargando()) {
+    <p class="text-center text-muted">Cargando...</p>
+  }
+
+  @if (error()) {
+    <div class="alert alert-danger">{{ error() }}</div>
+  }
+
+    <div class="row g-3" [@listaAnimacion]="personajes().length">
+    @for (p of personajes(); track p.id) {
+      <div class="col-12 col-sm-6 col-md-4 col-lg-3" @quitarAnimacion>
+        <app-tarjeta [personaje]="p" (quitar)="quitar(p.id)" />
+      </div>
+    }
+  </div>
+
+  @if (!cargando() && !error() && personajes().length === 0) {
+    <p class="text-center text-muted">No hay resultados.</p>
+  }
+
+  @if (!cargando() && !error()) {
+    <div class="d-flex justify-content-center mt-4">
+      <ngb-pagination
+        [collectionSize]="(info()?.pages ?? 1) * 20"
+        [pageSize]="20"
+        [page]="pagina()"
+        (pageChange)="irAPagina($event)"
+        [maxSize]="5"
+        [rotate]="true"
+        [boundaryLinks]="true"
+      />
+    </div>
+  }
+</section>
